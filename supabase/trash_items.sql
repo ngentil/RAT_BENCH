@@ -46,6 +46,14 @@ ALTER TABLE trash_items ENABLE ROW LEVEL SECURITY;
 
 GRANT SELECT, INSERT, UPDATE ON trash_items TO authenticated;
 
+-- scripts/prune-recently-deleted.mjs's nightly cron reads and hard-deletes
+-- expired rows here using the service-role key. service_role bypasses RLS
+-- but still needs an explicit table grant on this Supabase project (same
+-- lesson as activity_log.sql/wiki_photo_points_service_role_fix.sql) —
+-- without this, every run fails outright with "permission denied for
+-- table trash_items" before it can prune anything.
+GRANT SELECT, DELETE ON trash_items TO service_role;
+
 -- Same ownership model as billing_documents/machine access generally: the
 -- machine's owner, or someone provisioned access to it.
 DROP POLICY IF EXISTS trash_items_owner ON trash_items;
