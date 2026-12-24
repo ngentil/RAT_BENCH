@@ -2,8 +2,8 @@
 
 ## Git workflow
 
-- **"push to dev"** always means: `git push origin main:dev`
-- Commit to `main` locally, then push `main → dev` on the remote.
+- Push straight to `main`. There's no need to go through `dev` first.
+- A push to `main` puts the live site up, so run `npm run build` first and only push if it passes.
 - Never push to a different remote branch without explicit instruction.
 
 ## Commit messages
