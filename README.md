@@ -1,4 +1,4 @@
-# 🐀 Rat Bench
+<h1><img src="docs/img/rat.svg" alt="A gnarly rat" height="80" align="middle"> Rat Bench</h1>
 
 **The workshop management app for small engine and equipment repair shops.**
 
